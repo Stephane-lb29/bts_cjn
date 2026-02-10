@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Générateur de Prompts BTS CJN - Lycée Chaptal Quimper</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      padding: 20px;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 20px;
+      padding: 40px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    }
+
+    .header-lycee {
+      text-align: center;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 20px;
+      border-radius: 10px;
+      margin-bottom: 25px;
+    }
+
+    .header-lycee h2 { font-size: 1.5em; margin-bottom: 5px; }
+    .header-lycee p { font-size: 0.95em; opacity: 0.9; }
+
+    h1 {
+      text-align: center;
+      color: #333;
+      margin-bottom: 10px;
+      font-size: 2em;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #666;
+      margin-bottom: 30px;
+      font-size: 1.1em;
+    }
+
+    .info-box {
+      background: #f0f7ff;
+      border-left: 4px solid #667eea;
+      padding: 15px;
+      margin-bottom: 30px;
+      border-radius: 5px;
+    }
+
+    .info-box p {
+      color: #555;
+      line-height: 1.6;
+      margin: 5px 0;
+    }
+
+    .section {
+      margin-bottom: 25px;
+      padding: 20px;
+      border-radius: 10px;
+      background: #f9f9f9;
+      border-left: 5px solid;
+      transition: transform 0.2s;
+    }
+
+    .section:hover { transform: translateX(5px); }
+
+    .section-a { border-left-color: #FF6B6B; }
+    .section-c { border-left-color: #4ECDC4; }
+    .section-t { border-left-color: #FFD93D; }
+    .section-i { border-left-color: #95E1D3; }
+    .section-f { border-left-color: #A8E6CF; }
+
+    .section h3 {
+      margin-bottom: 10px;
+      color: #333;
+      font-size: 1.3em;
+    }
+
+    .section-label {
+      display: inline-block;
+      font-weight: bold;
+      padding: 5px 15px;
+      border-radius: 20px;
+      color: white;
+      margin-bottom: 10px;
+      font-size: 0.9em;
+    }
+
+    .label-a { background: #FF6B6B; }
+    .label-c { background: #4ECDC4; }
+    .label-t { background: #FFD93D; color: #333; }
+    .label-i { background: #95E1D3; }
+    .label-f { background: #A8E6CF; }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      color: #555;
+      font-weight: 600;
+    }
+
+    select, input, textarea {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      font-size: 1em;
+      transition: all 0.3s;
+      font-family: inherit;
+    }
+
+    select:focus, input:focus, textarea:focus {
+      outline: none;
+      border-color: #667eea;
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+
+    textarea { resize: vertical; min-height: 80px; }
+
+    .complement-action { margin-top: 10px; display: none; }
+
+    .identite-box {
+      background: #e8f5e9;
+      padding: 15px;
+      border-radius: 8px;
+      border: 2px solid #4caf50;
+      color: #1b5e20;
+      margin-top: 10px;
+      line-height: 1.6;
+      font-size: 1em;
+    }
+
+    .identite-box.empty {
+      background: #fff3e0;
+      border-color: #ff9800;
+      color: #e65100;
+      font-style: italic;
+    }
+
+    .button-container { text-align: center; margin: 30px 0; }
+
+    button {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 15px 40px;
+      border: none;
+      border-radius: 50px;
+      font-size: 1.1em;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s;
+      box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+    }
+
+    button:active { transform: translateY(0); }
+
+    #resultat {
+      display: none;
+      background: #f0f7ff;
+      padding: 25px;
+      border-radius: 10px;
+      margin-top: 30px;
+      border: 2px solid #667eea;
+    }
+
+    #resultat h3 { color: #667eea; margin-bottom: 15px; }
+
+    #prompt-final {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      line-height: 1.8;
+      color: #333;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+      font-size: 1.05em;
+    }
+
+    .copy-btn { background: #4ECDC4; padding: 10px 25px; margin-top: 15px; font-size: 0.95em; }
+    .copy-btn:hover { background: #3db8af; }
+
+    .success-message { color: #28a745; font-weight: bold; margin-top: 10px; display: none; }
+
+    @media (max-width: 768px) {
+      .container { padding: 20px; }
+      h1 { font-size: 1.5em; }
+      .subtitle { font-size: 1em; }
+      .header-lycee h2 { font-size: 1.2em; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <div class="header-lycee">
+      <h2>🏫 Lycée Chaptal - Quimper</h2>
+      <p>BTS Collaborateur Juriste Notarial</p>
+    </div>
+
+    <h1>🎓 Générateur de Prompts - Modèle ACTIF</h1>
+    <p class="subtitle">Créez des prompts optimisés pour l'IA</p>
+
+    <div class="info-box">
+      <p><strong>Comment utiliser cet outil ?</strong></p>
+      <p>
+        Remplissez chaque section pour générer un prompt structuré selon le modèle ACTIF.
+        Commencez par sélectionner votre <strong>bloc de compétences (C)</strong>, qui définira automatiquement l'<strong>identité de l'IA (I)</strong>.
+      </p>
+    </div>
+
+    <div class="section section-c">
+      <span class="section-label label-c">C</span>
+      <h3>Contexte : Bloc de compétences</h3>
+
+      <label for="bloc">Bloc de compétences du BTS CJN :</label>
+      <select id="bloc" onchange="mettreAJourIdentite()">
+        <option value="">-- Sélectionnez un bloc --</option>
+        <option value="Bloc 1">Bloc 1 - Accompagnement du client (déontologie notariale)</option>
+        <option value="Bloc 2">Bloc 2 - Droit de la famille et du patrimoine</option>
+        <option value="Bloc 3">Bloc 3 - Droit des biens immobiliers et de l'entreprise</option>
+      </select>
+
+      <label for="sujet" style="margin-top: 15px;">Précisez le sujet ou le thème :</label>
+      <input type="text" id="sujet" placeholder="Ex: les régimes matrimoniaux, la vente immobilière, la déontologie du notaire, etc.">
+
+      <label for="niveau" style="margin-top: 15px;">Niveau de difficulté :</label>
+      <select id="niveau">
+        <option value="">-- Optionnel --</option>
+        <option value="niveau débutant (1ère année BTS)">Niveau débutant (1ère année)</option>
+        <option value="niveau intermédiaire (2ème année BTS)">Niveau intermédiaire (2ème année)</option>
+        <option value="niveau avancé (préparation examen)">Niveau avancé (préparation examen)</option>
+      </select>
+    </div>
+
+    <div class="section section-i">
+      <span class="section-label label-i">I</span>
+      <h3>Identité : Rôle de l'IA</h3>
+      <div id="identite-display" class="identite-box empty">
+        👆 Sélectionnez d'abord un bloc de compétences ci-dessus pour définir automatiquement l'identité de l'IA.
+      </div>
+    </div>
+
+    <div class="section section-a">
+      <span class="section-label label-a">A</span>
+      <h3>Action : Que voulez-vous que l'IA fasse ?</h3>
+
+      <label for="action">Choisissez l'action principale :</label>
+      <select id="action" onchange="afficherComplementAction()">
+        <option value="">-- Sélectionnez une action --</option>
+        <option value="Explique-moi en détail">Explique-moi en détail</option>
+        <option value="Résume de manière claire">Résume de manière claire</option>
+        <option value="Analyse en profondeur">Analyse en profondeur</option>
+        <option value="Crée un exercice sur">Crée un exercice sur</option>
+        <option value="Rédige un cas pratique sur">Rédige un cas pratique sur</option>
+        <option value="Compare">Compare</option>
+        <option value="Liste les étapes pour">Liste les étapes pour</option>
+        <option value="Propose des exemples de">Propose des exemples de</option>
+        <option value="Corrige et améliore">Corrige et améliore</option>
+        <option value="Simplifie">Simplifie</option>
+        <option value="Définis">Définis</option>
+      </select>
+
+      <div class="complement-action" id="complement-action">
+        <label for="action-complement">Complétez votre action (optionnel) :</label>
+        <input type="text" id="action-complement" placeholder="Ex: les différences entre communauté légale et séparation de biens">
+        <p style="font-size: 0.9em; color: #666; margin-top: 5px;">
+          💡 Si vous laissez ce champ vide, le sujet saisi ci-dessus sera utilisé automatiquement.
+        </p>
+      </div>
+    </div>
+
+    <div class="section section-t">
+      <span class="section-label label-t">T</span>
+      <h3>Tonalité : Quel style de réponse souhaitez-vous ?</h3>
+
+      <label for="tonalite">Choisissez le ton :</label>
+      <select id="tonalite">
+        <option value="">-- Sélectionnez un ton --</option>
+        <option value="pédagogique et clair">Pédagogique et clair</option>
+        <option value="académique et formel">Académique et formel</option>
+        <option value="professionnel et technique">Professionnel et technique</option>
+        <option value="simple et accessible">Simple et accessible</option>
+        <option value="détaillé et structuré">Détaillé et structuré</option>
+        <option value="synthétique et concis">Synthétique et concis</option>
+      </select>
+    </div>
+
+    <div class="section section-f">
+      <span class="section-label label-f">F</span>
+      <h3>Format : Format exploitable en traitement de texte</h3>
+
+      <label for="format">Choisissez le format de sortie :</label>
+      <select id="format">
+        <option value="">-- Sélectionnez un format --</option>
+        <option value="au format Markdown avec titres (##) et paragraphes structurés">Titres + Paragraphes</option>
+        <option value="au format Markdown avec listes à puces (-)">Listes à puces</option>
+        <option value="au format Markdown avec tableau (|colonne|colonne|)">Tableau comparatif</option>
+        <option value="au format Markdown fiche de révision avec sections claires">Fiche de révision</option>
+        <option value="au format Markdown cas pratique avec **Faits**, **Problème de droit**, **Solution**">Cas pratique structuré</option>
+        <option value="au format Markdown QCM avec numérotation (1., 2., 3.)">QCM avec réponses</option>
+        <option value="au format Markdown plan détaillé avec hiérarchie (I., A., 1., a.)">Plan détaillé hiérarchisé</option>
+        <option value="au format Markdown définitions avec exemples en italique">Définitions + Exemples</option>
+      </select>
+
+      <label for="contraintes" style="margin-top: 15px;">Contraintes supplémentaires (optionnel) :</label>
+      <textarea id="contraintes" placeholder="Ex: avec des exemples concrets, en citant les articles de loi, en moins de 300 mots, avec des schémas explicatifs, etc."></textarea>
+    </div>
+
+    <div class="button-container">
+      <button type="button" onclick="genererPrompt()">✨ Générer mon prompt ACTIF</button>
+    </div>
+
+    <div id="resultat">
+      <h3>📝 Votre prompt généré :</h3>
+      <div id="prompt-final"></div>
+      <button type="button" class="copy-btn" onclick="copierPrompt()">📋 Copier le prompt</button>
+      <p class="success-message" id="success-msg">✅ Prompt copié dans le presse-papier !</p>
+    </div>
+  </div>
+
+  <script>
+    const IDENTITES = {
+      "Bloc 1": "Tu dois agir comme un professeur très expérimenté, très pédagogue et reconnu dans le système éducatif français du BTS CJN pour le bloc de compétences 1 (déontologie notariale)",
+      "Bloc 2": "Tu dois agir comme un professeur très expérimenté, très pédagogue et reconnu dans le système éducatif français du BTS CJN pour le bloc de compétences 2 (droit de la famille)",
+      "Bloc 3": "Tu dois agir comme un professeur très expérimenté, très pédagogue et reconnu dans le système éducatif français du BTS CJN pour le bloc de compétences 3 (droit immobilier)"
+    };
+
+    function mettreAJourIdentite() {
+      const blocValue = document.getElementById('bloc').value;
+      const identiteBox = document.getElementById('identite-display');
+
+      if (blocValue && IDENTITES[blocValue]) {
+        identiteBox.textContent = IDENTITES[blocValue];
+        identiteBox.className = 'identite-box';
+      } else {
+        identiteBox.textContent = "👆 Sélectionnez d'abord un bloc de compétences ci-dessus pour définir automatiquement l'identité de l'IA.";
+        identiteBox.className = 'identite-box empty';
+      }
+    }
+
+    function afficherComplementAction() {
+      const action = document.getElementById('action').value;
+      const complementDiv = document.getElementById('complement-action');
+      complementDiv.style.display = action ? 'block' : 'none';
+    }
+
+    function genererPrompt() {
+      const bloc = document.getElementById('bloc').value;
+      const sujet = document.getElementById('sujet').value.trim();
+      const niveau = document.getElementById('niveau').value;
+      const action = document.getElementById('action').value;
+      const actionComplement = document.getElementById('action-complement').value.trim();
+      const tonalite = document.getElementById('tonalite').value;
+      const format = document.getElementById('format').value;
+      const contraintes = document.getElementById('contraintes').value.trim();
+
+      if (!bloc) { alert('❌ Veuillez sélectionner un bloc de compétences'); return; }
+      if (!sujet && !actionComplement) {
+        alert('❌ Veuillez renseigner un sujet dans la section Contexte OU compléter votre action');
+        return;
+      }
+      if (!action) { alert('❌ Veuillez sélectionner une action'); return; }
+      if (!tonalite) { alert('❌ Veuillez sélectionner une tonalité'); return; }
+      if (!format) { alert('❌ Veuillez sélectionner un format'); return; }
+
+      const identite = IDENTITES[bloc];
+
+      const blocSelect = document.getElementById('bloc');
+      const blocTexte = blocSelect.options[blocSelect.selectedIndex].text;
+
+      const sujetFinal = actionComplement ? actionComplement : sujet;
+      const actionComplete = `${action} ${sujetFinal}`;
+
+      // ✅ Construction sans retours à la ligne "bruts" dans des quotes
+      let prompt = `${identite}.\n\n`;
+      prompt += `${actionComplete}, dans le cadre du ${blocTexte} du BTS Collaborateur Juriste Notarial`;
+
+      if (niveau) prompt += `, ${niveau}`;
+
+      prompt += `.\n\nAdopte un ton ${tonalite}.\n\n`;
+      prompt += `Présente ta réponse ${format}.`;
+
+      if (contraintes) prompt += `\n\nContraintes supplémentaires : ${contraintes}`;
+
+      document.getElementById('prompt-final').textContent = prompt;
+      document.getElementById('resultat').style.display = 'block';
+      document.getElementById('success-msg').style.display = 'none';
+
+      setTimeout(() => {
+        document.getElementById('resultat').scrollIntoView({
+          behavior: 'smooth',
+          block: 'center'
+        });
+      }, 100);
+    }
+
+    async function copierPrompt() {
+      const texte = document.getElementById('prompt-final').textContent;
+      const msg = document.getElementById('success-msg');
+
+      // Tentative Clipboard API (OK surtout en HTTPS/localhost)
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(texte);
+          msg.style.display = 'block';
+          setTimeout(() => msg.style.display = 'none', 3000);
+          return;
+        }
+        throw new Error('Clipboard API indisponible');
+      } catch (e) {
+        // Fallback (plus permissif, mais pas garanti partout)
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = texte;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.left = '-9999px';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+
+          msg.style.display = 'block';
+          setTimeout(() => msg.style.display = 'none', 3000);
+        } catch (e2) {
+          alert('Erreur lors de la copie. Veuillez copier manuellement.');
+        }
+      }
+    }
+  </script>
+</body>
+</html>
